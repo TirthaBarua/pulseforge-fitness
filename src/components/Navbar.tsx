@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react';
 import { Menu, X, ArrowRight } from 'lucide-react';
 import { PulseHexLogo } from './PulseLogo';
 import { Page, PAGES } from '../data/pages';
+import { SearchBox } from './SearchBox';
+
+// The booking page is reached through the orange button, so it is not repeated in the menu.
+const NAV_PAGES = PAGES.filter((item) => item.id !== 'book');
 
 interface NavbarProps {
   hasSavedPass: boolean;
@@ -61,7 +65,7 @@ export function Navbar({ hasSavedPass, onJumpToSection, page, onNavigate }: Navb
 
         {/* Zone 2: 5 Clean Single-Line Nav Links */}
         <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-7">
-          {PAGES.map((item) => (
+          {NAV_PAGES.map((item) => (
             <button
               key={item.id}
               type="button"
@@ -79,6 +83,7 @@ export function Navbar({ hasSavedPass, onJumpToSection, page, onNavigate }: Navb
 
         {/* Zone 3: 1 Primary Action + Mobile Drawer Toggle */}
         <div className="flex items-center gap-3 shrink-0">
+          <SearchBox onSelect={onJumpToSection} />
           <button
             type="button"
             onClick={() => onJumpToSection('booking')}
@@ -103,7 +108,7 @@ export function Navbar({ hasSavedPass, onJumpToSection, page, onNavigate }: Navb
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <div className="lg:hidden pf-bg-surface border-b pf-border-line px-4 py-4 space-y-1">
-          {PAGES.map((item) => (
+          {NAV_PAGES.map((item) => (
             <button
               key={item.id}
               type="button"
