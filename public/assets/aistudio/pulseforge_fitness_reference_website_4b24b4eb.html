@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseForge Fitness | Strength & Metabolic Conditioning Studio</title>
+  
+  <!-- Google Fonts: Space Grotesk (Display/Headings) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Space Grotesk"', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: 'var(--color-bg)',
+            surface: 'var(--color-surface)',
+            elevated: 'var(--color-surface-elevated)',
+            borderline: 'var(--color-border)',
+            flame: 'var(--color-primary)',
+            flameHover: 'var(--color-primary-hover)',
+            crimson: 'var(--color-accent-crimson)',
+            violetDeep: 'var(--color-accent-violet)',
+            ink: 'var(--color-text)',
+            muted: 'var(--color-text-muted)',
+          },
+          spacing: {
+            'section-y': 'var(--space-section-y)',
+            'container-x': 'var(--space-container-x)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & BRAND SYSTEM (Derived strictly from PulseForge Logo)
+       ========================================================================== */
+    :root {
+      /* Surface & Neutral Palette */
+      --color-bg: #09090B;
+      --color-surface: #121216;
+      --color-surface-elevated: #18181F;
+      --color-border: #27272A;
+
+      /* Logo-Extracted Anchor & Brand Spectrum */
+      --color-primary: #FF5500;          /* Anchor CTA Flame Orange (High Contrast) */
+      --color-primary-hover: #FF6D24;    /* Interactive Hover State */
+      --color-accent-crimson: #E11D48;   /* Mid-gradient Pulse Crimson */
+      --color-accent-violet: #6D28D9;    /* Deep Violet Hexagon Base */
+      --gradient-brand: linear-gradient(135deg, #FF6B00 0%, #E11D48 55%, #581C87 100%);
+
+      /* Typography Colors (WCAG AA/AAA Compliant) */
+      --color-text: #FAFAFA;
+      --color-text-muted: #A1A1AA;
+
+      /* Consistent Spacing Scale */
+      --space-section-y: 5rem;
+      --space-container-x: 1.5rem;
+      --radius-card: 1rem;
+      --radius-btn: 0.625rem;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Brand Gradient Text & Borders */
+    .text-brand-gradient {
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bg-brand-gradient {
+      background: var(--gradient-brand);
+    }
+
+    /* Primary Anchor CTA Button — Identical across the entire site */
+    .btn-primary-cta {
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      border-radius: var(--radius-btn);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 24px -6px rgba(255, 85, 0, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .btn-primary-cta:hover {
+      background-color: var(--color-primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -4px rgba(255, 85, 0, 0.6);
+    }
+
+    .btn-primary-cta:active {
+      transform: translateY(0);
+    }
+
+    /* Purposeful EKG Pulse Animation */
+    @keyframes ekgSweep {
+      0% { stroke-dashoffset: 240; }
+      50% { stroke-dashoffset: 0; }
+      100% { stroke-dashoffset: -240; }
+    }
+
+    .animate-ekg {
+      stroke-dasharray: 240;
+      animation: ekgSweep 3.2s linear infinite;
+    }
+
+    @keyframes subtlePulseGlow {
+      0%, 100% { opacity: 0.35; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.03); }
+    }
+
+    .animate-glow {
+      animation: subtlePulseGlow 4s ease-in-out infinite;
+    }
+
+    /* Page Transition */
+    .page-view {
+      display: none;
+      animation: fadeSlideIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .page-view.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FF5500;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-flame selection:text-white">
+
+  <!-- ========================================================================
+       PERSISTENT TOP NAVIGATION (Shared across all 5 pages)
+       ======================================================================== -->
+  <header class="sticky top-0 z-50 bg-obsidian/90 backdrop-blur-md border-b border-borderline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo (Inline SVG recreation of PulseForge Hexagon + Barbell EKG) -->
+      <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3 group focus:outline-none">
+        <div class="w-11 h-11 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+          <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+            <defs>
+              <linearGradient id="pf-logo-grad-nav" x1="15" y1="15" x2="105" y2="105" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FF6B00"/>
+                <stop offset="55%" stop-color="#E11D48"/>
+                <stop offset="100%" stop-color="#581C87"/>
+              </linearGradient>
+            </defs>
+            <!-- Rounded Hexagon Frame -->
+            <path d="M53.5 11.5C57.5 9.2 62.5 9.2 66.5 11.5L100.5 31.1C104.5 33.4 107 37.7 107 42.3V77.7C107 82.3 104.5 86.6 100.5 88.9L66.5 108.5C62.5 110.8 57.5 110.8 53.5 108.5L19.5 88.9C15.5 86.6 13 82.3 13 77.7V42.3C13 37.7 15.5 33.4 19.5 31.1L53.5 11.5Z" stroke="url(#pf-logo-grad-nav)" stroke-width="8.5" stroke-linejoin="round"/>
+            <!-- Left Weight Plates -->
+            <rect x="23" y="54" width="4.5" height="12" rx="2.25" fill="url(#pf-logo-grad-nav)"/>
+            <rect x="29.5" y="48" width="5.5" height="24" rx="2.75" fill="url(#pf-logo-grad-nav)"/>
+            <rect x="37" y="42" width="7.5" height="36" rx="3.75" fill="url(#pf-logo-grad-nav)"/>
+            <!-- Right Weight Plates -->
+            <rect x="75.5" y="42" width="7.5" height="36" rx="3.75" fill="url(#pf-logo-grad-nav)"/>
+            <rect x="85" y="48" width="5.5" height="24" rx="2.75" fill="url(#pf-logo-grad-nav)"/>
+            <rect x="92.5" y="54" width="4.5" height="12" rx="2.25" fill="url(#pf-logo-grad-nav)"/>
+            <!-- EKG Heartbeat Barbell Shaft -->
+            <path d="M44.5 60H51.5L58.5 38L65 78L70 60H75.5" stroke="url(#pf-logo-grad-nav)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-display font-bold text-xl tracking-tight text-ink block leading-none">PULSEFORGE</span>
+          <span class="text-[11px] font-semibold tracking-[0.2em] text-muted uppercase block mt-1">Fitness Studio</span>
+        </div>
+      </a>
+
+      <!-- Desktop 5-Page Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1 bg-surface p-1.5 rounded-xl border border-borderline">
+        <button data-nav="home" onclick="navigateTo('home')" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition-colors text-ink bg-elevated">Home</button>
+        <button data-nav="programs" onclick="navigateTo('programs')" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition-colors text-muted hover:text-ink">Programs</button>
+        <button data-nav="pricing" onclick="navigateTo('pricing')" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition-colors text-muted hover:text-ink">Pricing</button>
+        <button data-nav="about" onclick="navigateTo('about')" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition-colors text-muted hover:text-ink">About</button>
+        <button data-nav="booking" onclick="navigateTo('booking')" class="nav-link px-4 py-2 rounded-lg text-sm font-semibold transition-colors text-muted hover:text-ink">Book Trial</button>
+      </nav>
+
+      <!-- Single Repeated Primary CTA + Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <button onclick="navigateTo('booking')" class="btn-primary-cta px-4 sm:px-5 py-2.5 text-sm whitespace-nowrap">
+          <span>Book Free Trial Session</span>
+          <svg class="w-4 h-4 hidden sm:inline" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+        </button>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" aria-label="Open Navigation Menu" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl bg-surface border border-borderline text-ink hover:border-flame transition-colors">
+          <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-surface border-b border-borderline px-4 pt-3 pb-6 space-y-2">
+      <button data-nav-mobile="home" onclick="navigateTo('home'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold bg-elevated text-ink">Home</button>
+      <button data-nav-mobile="programs" onclick="navigateTo('programs'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-muted hover:text-ink hover:bg-elevated/50">Programs</button>
+      <button data-nav-mobile="pricing" onclick="navigateTo('pricing'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-muted hover:text-ink hover:bg-elevated/50">Pricing</button>
+      <button data-nav-mobile="about" onclick="navigateTo('about'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-muted hover:text-ink hover:bg-elevated/50">About</button>
+      <button data-nav-mobile="booking" onclick="navigateTo('booking'); toggleMobileMenu();" class="w-full text-left px-4 py-3 rounded-xl text-base font-semibold text-muted hover:text-ink hover:bg-elevated/50">Book Trial</button>
+      <div class="pt-2">
+        <button onclick="navigateTo('booking'); toggleMobileMenu();" class="btn-primary-cta w-full py-3.5 text-base">
+          Book Free Trial Session
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT AREA (5 Switchable Pages)
+       ======================================================================== -->
+  <main class="flex-grow">
+
+    <!-- ======================================================================
+         PAGE 1: HOME
+         ====================================================================== -->
+    <section id="page-home" class="page-view active">
+      <!-- Hero Section -->
+      <div class="relative overflow-hidden border-b border-borderline">
+        <!-- Ambient Brand Glow -->
+        <div class="absolute -top-32 -right-32 w-[480px] h-[480px] rounded-full bg-brand-gradient opacity-20 blur-[120px] pointer-events-none animate-glow"></div>
+        <div class="absolute -bottom-40 -left-32 w-[400px] h-[400px] rounded-full bg-violetDeep opacity-20 blur-[120px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            
+            <!-- Left Hero Copy -->
+            <div class="lg:col-span-7 space-y-6">
+              <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-borderline text-xs font-semibold tracking-wider uppercase text-ink">
+                <span class="w-2 h-2 rounded-full bg-flame animate-ping"></span>
+                <span>50-Minute Heart-Rate Tracked Strength & HIIT</span>
+              </div>
+
+              <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight">
+                FORGE PEAK STRENGTH. <br class="hidden sm:inline" />
+                <span class="text-brand-gradient">IGNITE YOUR METABOLIC PULSE.</span>
+              </h1>
+
+              <p class="text-muted text-base sm:text-lg max-w-2xl leading-relaxed">
+                Stop guessing in overcrowded big-box gyms. PulseForge combines heavy progressive barbell strength with real-time heart-rate zone conditioning—coached in small groups of 14 so you build lean muscle, torch fat, and leave energized in 50 minutes flat.
+              </p>
+
+              <!-- Primary Repeated CTA + Secondary Anchor -->
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                <button onclick="navigateTo('booking')" class="btn-primary-cta px-8 py-4 text-base sm:text-lg">
+                  <span>Book Free Trial Session</span>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                </button>
+                <button onclick="navigateTo('programs')" class="px-6 py-4 rounded-xl bg-surface hover:bg-elevated border border-borderline text-ink font-display font-semibold text-base transition-colors text-center">
+                  Explore 3 Signature Programs
+                </button>
+              </div>
+
+              <!-- Trust Micro-Metrics -->
+              <div class="grid grid-cols-3 gap-4 pt-4 border-t border-borderline/80 max-w-xl">
+                <div>
+                  <div class="font-display font-bold text-2xl sm:text-3xl text-ink">4.9<span class="text-flame">/5</span></div>
+                  <div class="text-xs text-muted mt-0.5">340+ Verified Reviews</div>
+                </div>
+                <div>
+                  <div class="font-display font-bold text-2xl sm:text-3xl text-ink">50<span class="text-crimson">m</span></div>
+                  <div class="text-xs text-muted mt-0.5">Precision Coached Blocks</div>
+                </div>
+                <div>
+                  <div class="font-display font-bold text-2xl sm:text-3xl text-ink">$0</div>
+                  <div class="text-xs text-muted mt-0.5">Cancellation Penalties</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Interactive Studio Telemetry Preview Card -->
+            <div class="lg:col-span-5">
+              <div class="bg-surface border border-borderline rounded-2xl p-6 sm:p-7 shadow-2xl relative overflow-hidden">
+                <div class="flex items-center justify-between pb-4 border-b border-borderline">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-flame">Live Studio Telemetry</span>
+                    <h2 class="font-display font-bold text-lg text-ink mt-0.5">Session Block #02 — Pulse Ignite</h2>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-md bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-bold flex items-center gap-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> ZONE 4 PEAK
+                  </span>
+                </div>
+
+                <!-- Animated EKG Graph Display -->
+                <div class="my-6 bg-obsidian rounded-xl p-4 border border-borderline relative">
+                  <div class="flex justify-between items-end mb-2">
+                    <div>
+                      <span class="text-xs text-muted block">Target Heart Rate</span>
+                      <span id="live-bpm" class="font-display font-bold text-3xl text-ink">164 <span class="text-sm font-normal text-flame">BPM (86%)</span></span>
+                    </div>
+                    <div class="text-right">
+                      <span class="text-xs text-muted block">Est. Afterburn</span>
+                      <span class="font-display font-bold text-xl text-crimson">+540 kcal</span>
+                    </div>
+                  </div>
+                  
+                  <!-- SVG EKG Waveform -->
+                  <svg viewBox="0 0 320 70" class="w-full h-16 overflow-visible">
+                    <defs>
+                      <linearGradient id="ekg-line-grad" x1="0" y1="0" x2="320" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FF6B00"/>
+                        <stop offset="50%" stop-color="#E11D48"/>
+                        <stop offset="100%" stop-color="#6D28D9"/>
+                      </linearGradient>
+                    </defs>
+                    <path d="M0 38 H45 L55 12 L68 62 L78 38 H135 L145 8 L158 65 L168 38 H225 L235 14 L248 60 L258 38 H320" 
+                          fill="none" stroke="#27272A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M0 38 H45 L55 12 L68 62 L78 38 H135 L145 8 L158 65 L168 38 H225 L235 14 L248 60 L258 38 H320" 
+                          fill="none" stroke="url(#ekg-line-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="animate-ekg"/>
+                  </svg>
+
+                  <!-- Interactive Zone Selector Pills -->
+                  <div class="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-borderline">
+                    <button onclick="setTelemetryZone('strength')" id="zone-btn-strength" class="zone-pill py-1.5 px-2 rounded-lg text-xs font-semibold bg-surface text-muted hover:text-ink border border-borderline transition-all">
+                      Zone 3: Strength
+                    </button>
+                    <button onclick="setTelemetryZone('ignite')" id="zone-btn-ignite" class="zone-pill py-1.5 px-2 rounded-lg text-xs font-semibold bg-flame text-white border border-flame transition-all">
+                      Zone 4: Ignite
+                    </button>
+                    <button onclick="setTelemetryZone('peak')" id="zone-btn-peak" class="zone-pill py-1.5 px-2 rounded-lg text-xs font-semibold bg-surface text-muted hover:text-ink border border-borderline transition-all">
+                      Zone 5: Sprint
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Workout Split Breakdown -->
+                <div class="space-y-2.5 text-sm">
+                  <div class="flex items-center justify-between p-3 rounded-xl bg-elevated border border-borderline">
+                    <span class="font-semibold text-ink">01. Heavy Compound Lift</span>
+                    <span class="text-xs font-semibold text-muted">22 Mins • Barbell & Rack</span>
+                  </div>
+                  <div class="flex items-center justify-between p-3 rounded-xl bg-elevated border border-borderline">
+                    <span class="font-semibold text-ink">02. Metabolic Pulse Circuit</span>
+                    <span class="text-xs font-semibold text-flame">20 Mins • Erg & Kettlebell</span>
+                  </div>
+                  <div class="flex items-center justify-between p-3 rounded-xl bg-elevated border border-borderline">
+                    <span class="font-semibold text-ink">03. Core & Recovery Downshift</span>
+                    <span class="text-xs font-semibold text-muted">8 Mins • Mobility & Breath</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- The 3-Step PulseForge Method -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-flame">How It Works</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink mt-2">THE 3-STEP PULSEFORGE METHOD</h2>
+          <p class="text-muted mt-3 text-base sm:text-lg">Every session is engineered around measurable progressive overload and heart-rate science—never random workouts.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Step 1 -->
+          <div class="bg-surface border border-borderline rounded-2xl p-7 hover:border-flame/50 transition-colors flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-brand-gradient flex items-center justify-center font-display font-bold text-lg text-white mb-6">01</div>
+              <h3 class="font-display font-bold text-xl text-ink mb-3">Baseline Scan & Pulse Sync</h3>
+              <p class="text-muted text-sm leading-relaxed">Arrive 10 minutes before your free trial. We calibrate your complimentary loaner heart-rate band, review any prior injuries, and match you to your starting lifting load.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-borderline text-xs font-semibold text-flame">Included Free With Every Trial</div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bg-surface border border-borderline rounded-2xl p-7 hover:border-crimson/50 transition-colors flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-brand-gradient flex items-center justify-center font-display font-bold text-lg text-white mb-6">02</div>
+              <h3 class="font-display font-bold text-xl text-ink mb-3">50-Min Coached Strength + HIIT</h3>
+              <p class="text-muted text-sm leading-relaxed">Train at dedicated Eleiko barbell stations and Assault runners. Your coach corrects form in real time while studio screens guide your effort across targeted heart-rate zones.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-borderline text-xs font-semibold text-crimson">Capped at 14 Athletes Per Coach</div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bg-surface border border-borderline rounded-2xl p-7 hover:border-violetDeep/50 transition-colors flex flex-col justify-between">
+            <div>
+              <div class="w-12 h-12 rounded-xl bg-brand-gradient flex items-center justify-center font-display font-bold text-lg text-white mb-6">03</div>
+              <h3 class="font-display font-bold text-xl text-ink mb-3">Afterburn & Strength Tracking</h3>
+              <p class="text-muted text-sm leading-relaxed">Receive your automated post-session performance summary showing peak BPM, time in fat-burning zones, and tracked lifting PRs so you see tangible progress week over week.</p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-borderline text-xs font-semibold text-purple-400">24–36 Hr EPOC Metabolic Boost</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Programs Preview -->
+      <div class="bg-surface border-y border-borderline py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-[0.2em] text-flame">Training Tracks</span>
+              <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink mt-2">THREE FOCUSED TRAINING FORMATS</h2>
+            </div>
+            <button onclick="navigateTo('programs')" class="text-sm font-display font-bold text-flame hover:text-flameHover inline-flex items-center gap-1.5">
+              <span>View Full Weekly Schedule</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="bg-obsidian border border-borderline rounded-2xl p-7 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-md bg-flame/15 text-flame text-xs font-bold uppercase">Mon • Wed • Fri</span>
+                  <span class="text-xs text-muted font-semibold">60% Strength / 40% Pulse</span>
+                </div>
+                <h3 class="font-display font-bold text-2xl text-ink mb-2">FORGE STRENGTH</h3>
+                <p class="text-muted text-sm leading-relaxed mb-6">Progressive barbell squats, deadlifts, and overhead presses paired with short anaerobic finishers to build dense, athletic muscle without joint burnout.</p>
+              </div>
+              <button onclick="navigateTo('booking', 'Forge Strength')" class="btn-primary-cta w-full py-3.5 text-sm">
+                Book Free Trial Session
+              </button>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-obsidian border border-borderline rounded-2xl p-7 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-md bg-crimson/15 text-crimson text-xs font-bold uppercase">Tue • Thu</span>
+                  <span class="text-xs text-muted font-semibold">30% Strength / 70% Pulse</span>
+                </div>
+                <h3 class="font-display font-bold text-2xl text-ink mb-2">PULSE IGNITE</h3>
+                <p class="text-muted text-sm leading-relaxed mb-6">High-output heart-rate interval blocks combining SkiErgs, Rowers, kettlebell complexes, and sled pushes engineered to skyrocket VO2 max and calorie burn.</p>
+              </div>
+              <button onclick="navigateTo('booking', 'Pulse Ignite')" class="btn-primary-cta w-full py-3.5 text-sm">
+                Book Free Trial Session
+              </button>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-obsidian border border-borderline rounded-2xl p-7 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-md bg-purple-500/15 text-purple-400 text-xs font-bold uppercase">Sat • Sun</span>
+                  <span class="text-xs text-muted font-semibold">50% Strength / 50% Engine</span>
+                </div>
+                <h3 class="font-display font-bold text-2xl text-ink mb-2">HYBRID ENGINE</h3>
+                <p class="text-muted text-sm leading-relaxed mb-6">Our signature weekend team-paced athletic endurance circuit blending functional carries, dumbbell power, and sustained threshold conditioning.</p>
+              </div>
+              <button onclick="navigateTo('booking', 'Hybrid Engine')" class="btn-primary-cta w-full py-3.5 text-sm">
+                Book Free Trial Session
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Objection-Handling FAQ Accordion -->
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <div class="text-center mb-12">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-flame">Zero Guesswork</span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink mt-2">COMMON QUESTIONS BEFORE YOUR FIRST VISIT</h2>
+        </div>
+
+        <div class="space-y-3" id="faq-container">
+          <!-- FAQ Item 1 -->
+          <div class="bg-surface border border-borderline rounded-xl overflow-hidden">
+            <button onclick="toggleFaq(1)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-ink hover:text-flame transition-colors">
+              <span>I haven't lifted weights in years—will I be able to keep up?</span>
+              <span id="faq-icon-1" class="text-flame text-xl font-bold">+</span>
+            </button>
+            <div id="faq-body-1" class="hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t border-borderline/60 pt-3">
+              Absolutely. Over 60% of our new members start after a long break from structured training. Every movement has three load and impact progressions, and your coach scales weights to your exact fitness level during your free trial.
+            </div>
+          </div>
+
+          <!-- FAQ Item 2 -->
+          <div class="bg-surface border border-borderline rounded-xl overflow-hidden">
+            <button onclick="toggleFaq(2)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-ink hover:text-flame transition-colors">
+              <span>Are there hidden initiation fees or 12-month lock-in contracts?</span>
+              <span id="faq-icon-2" class="text-flame text-xl font-bold">+</span>
+            </button>
+            <div id="faq-body-2" class="hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t border-borderline/60 pt-3">
+              Never. All PulseForge memberships are transparent month-to-month plans with zero initiation fees. You can pause for travel or cancel anytime with 7 days' notice directly inside your member portal—no awkward phone calls required.
+            </div>
+          </div>
+
+          <!-- FAQ Item 3 -->
+          <div class="bg-surface border border-borderline rounded-xl overflow-hidden">
+            <button onclick="toggleFaq(3)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-display font-bold text-base sm:text-lg text-ink hover:text-flame transition-colors">
+              <span>What happens during my Free Trial Session?</span>
+              <span id="faq-icon-3" class="text-flame text-xl font-bold">+</span>
+            </button>
+            <div id="faq-body-3" class="hidden px-6 pb-5 text-sm text-muted leading-relaxed border-t border-borderline/60 pt-3">
+              You'll meet your coach 10 minutes early for a quick goal check, get fitted with a complimentary heart-rate sensor, experience a full 50-minute coached class, and review your post-workout telemetry summary—with zero high-pressure sales pitch.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Conversion Banner -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+        <div class="rounded-3xl bg-brand-gradient p-8 sm:p-12 lg:p-14 text-center relative overflow-hidden">
+          <div class="relative z-10 max-w-2xl mx-auto space-y-5">
+            <h2 class="font-display font-bold text-3xl sm:text-4xl lg:text-5xl text-white">READY TO FEEL THE DIFFERENCE IN ONE SESSION?</h2>
+            <p class="text-white/90 text-base sm:text-lg">Experience a full 50-minute heart-rate coached workout on us. Spots are capped at 14 per class for personalized coaching.</p>
+            <div class="pt-2">
+              <button onclick="navigateTo('booking')" class="bg-obsidian text-white hover:bg-surface font-display font-bold px-8 py-4 rounded-xl text-base sm:text-lg shadow-xl transition-transform hover:-translate-y-0.5 inline-flex items-center gap-2">
+                <span>Book Free Trial Session</span>
+                <svg class="w-5 h-5 text-flame" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 2: PROGRAMS & INTERACTIVE SCHEDULE
+         ====================================================================== -->
+    <section id="page-programs" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <!-- Page Header -->
+        <div class="max-w-3xl mb-14">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-flame">Structured Programming</span>
+          <h1 class="font-display font-bold text-4xl sm:text-5xl text-ink mt-2">ENGINEERED FOR STRENGTH & METABOLIC POWER</h1>
+          <p class="text-muted text-base sm:text-lg mt-4 leading-relaxed">
+            Every PulseForge program follows 6-week progressive training blocks so your body adapts, gets measurably stronger, and avoids plateaus.
+          </p>
+        </div>
+
+        <!-- Detailed Program Cards -->
+        <div class="space-y-8 mb-20">
+          <!-- Program 1 -->
+          <div class="bg-surface border border-borderline rounded-2xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 space-y-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="px-3 py-1 rounded-full bg-flame/15 text-flame text-xs font-bold uppercase">Strength Focus</span>
+                <span class="text-xs text-muted font-semibold">50 Minutes • Max 14 Athletes</span>
+              </div>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink">FORGE STRENGTH</h2>
+              <p class="text-muted text-sm sm:text-base leading-relaxed">
+                Built around foundational compound lifts—trap-bar deadlifts, front/back squats, dumbbell presses, and weighted rows—followed by a 12-minute metabolic finisher. Ideal for building lean muscle, bone density, and structural resilience.
+              </p>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+                <div class="bg-obsidian p-3 rounded-xl border border-borderline">
+                  <div class="text-xs text-muted">Primary Equipment</div>
+                  <div class="text-sm font-semibold text-ink mt-0.5">Eleiko Racks & Barbells</div>
+                </div>
+                <div class="bg-obsidian p-3 rounded-xl border border-borderline">
+                  <div class="text-xs text-muted">Target HR Zone</div>
+                  <div class="text-sm font-semibold text-flame mt-0.5">Zone 3–4 (72–84%)</div>
+                </div>
+                <div class="bg-obsidian p-3 rounded-xl border border-borderline col-span-2 sm:col-span-1">
+                  <div class="text-xs text-muted">Weekly Schedule</div>
+                  <div class="text-sm font-semibold text-ink mt-0.5">Mon, Wed, Fri</div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-4 flex flex-col justify-center bg-obsidian p-6 rounded-xl border border-borderline space-y-4">
+              <div class="text-sm font-semibold text-ink">Sample Session Block:</div>
+              <ul class="text-xs text-muted space-y-2">
+                <li>• 08m: Dynamic Joint Prep & Ramp-Up</li>
+                <li>• 24m: 4x6 Tempo Barbell Squat + Pull</li>
+                <li>• 12m: Heavy Farmer Carry + Sled Sprint</li>
+                <li>• 06m: Guided Parasympathetic Cooldown</li>
+              </ul>
+              <button onclick="navigateTo('booking', 'Forge Strength')" class="btn-primary-cta w-full py-3.5 text-sm">
+                Book Free Trial Session
+              </button>
+            </div>
+          </div>
+
+          <!-- Program 2 -->
+          <div class="bg-surface border border-borderline rounded-2xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 space-y-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="px-3 py-1 rounded-full bg-crimson/15 text-crimson text-xs font-bold uppercase">Metabolic Conditioning</span>
+                <span class="text-xs text-muted font-semibold">50 Minutes • Real-Time EKG Telemetry</span>
+              </div>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink">PULSE IGNITE</h2>
+              <p class="text-muted text-sm sm:text-base leading-relaxed">
+                Precision heart-rate interval training utilizing Concept2 Rowers, SkiErgs, Assault Runners, and kettlebell power movements. Designed to trigger Excess Post-Exercise Oxygen Consumption (EPOC) for elevated calorie burn long after class ends.
+              </p>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+                <div class="bg-obsidian p-3 rounded-xl border border-borderline">
+                  <div class="text-xs text-muted">Primary Equipment</div>
+                  <div class="text-sm font-semibold text-ink mt-0.5">Ergs, Kettlebells & Turf</div>
+                </div>
+                <div class="bg-obsidian p-3 rounded-xl border border-borderline">
+                  <div class="text-xs text-muted">Target HR Zone</div>
+                  <div class="text-sm font-semibold text-crimson mt-0.5">Zone 4–5 (82–93%)</div>
+                </div>
+                <div class="bg-obsidian p-3 rounded-xl border border-borderline col-span-2 sm:col-span-1">
+                  <div class="text-xs text-muted">Weekly Schedule</div>
+                  <div class="text-sm font-semibold text-ink mt-0.5">Tue & Thu</div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-4 flex flex-col justify-center bg-obsidian p-6 rounded-xl border border-borderline space-y-4">
+              <div class="text-sm font-semibold text-ink">Sample Session Block:</div>
+              <ul class="text-xs text-muted space-y-2">
+                <li>• 08m: Heart-Rate Primer & Mobility</li>
+                <li>• 18m: 45s On / 15s Off Erg + KB Complex</li>
+                <li>• 18m: Ascending Ladder Turf Intervals</li>
+                <li>• 06m: Core Stability & Downshift</li>
+              </ul>
+              <button onclick="navigateTo('booking', 'Pulse Ignite')" class="btn-primary-cta w-full py-3.5 text-sm">
+                Book Free Trial Session
+              </button>
+            </div>
+          </div>
+
+          <!-- Program 3 -->
+          <div class="bg-surface border border-borderline rounded-2xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 space-y-4">
+              <div class="flex flex-wrap items-center gap-3">
+                <span class="px-3 py-1 rounded-full bg-purple-500/15 text-purple-400 text-xs font-bold uppercase">Athletic Endurance</span>
+                <span class="text-xs text-muted font-semibold">55 Minutes • Weekend Signature</span>
+              </div>
+              <h2 class="font-display font-bold text-2xl sm:text-3xl text-ink">HYBRID ENGINE</h2>
+              <p class="text-muted text-sm sm:text-base leading-relaxed">
+                Inspired by modern hybrid racing (HYROX & functional athletics). Combines sustained aerobic threshold blocks with heavy sandbag lunges, wall balls, and dumbbell snatches to build unstoppable real-world stamina.
+              </p>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2">
+                <div class="bg-obsidian p-3 rounded-xl border border-borderline">
+                  <div class="text-xs text-muted">Primary Equipment</div>
+                  <div class="text-sm font-semibold text-ink mt-0.5">Sandbags, Sleds & Runners</div>
+                </div>
+                <div class="bg-obsidian p-3 rounded-xl border border-borderline">
+                  <div class="text-xs text-muted">Target HR Zone</div>
+                  <div class="text-sm font-semibold text-purple-400 mt-0.5">Zone 3–4 (78–88%)</div>
+                </div>
+                <div class="bg-obsidian p-3 rounded-xl border border-borderline col-span-2 sm:col-span-1">
+                  <div class="text-xs text-muted">Weekly Schedule</div>
+                  <div class="text-sm font-semibold text-ink mt-0.5">Sat & Sun</div>
+                </div>
+              </div>
+            </div>
+            <div class="lg:col-span-4 flex flex-col justify-center bg-obsidian p-6 rounded-xl border border-borderline space-y-4">
+              <div class="text-sm font-semibold text-ink">Sample Session Block:</div>
+              <ul class="text-xs text-muted space-y-2">
+                <li>• 08m: Athletic Movement Prep</li>
+                <li>• 40m: 4-Station Hybrid Engine Chipper</li>
+                <li>• 07m: Thoracic & Hip Recovery</li>
+              </ul>
+              <button onclick="navigateTo('booking', 'Hybrid Engine')" class="btn-primary-cta w-full py-3.5 text-sm">
+                Book Free Trial Session
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Class Timetable -->
+        <div class="bg-surface border border-borderline rounded-2xl p-6 sm:p-8">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-borderline">
+            <div>
+              <h3 class="font-display font-bold text-2xl text-ink">DAILY CLASS TIMETABLE</h3>
+              <p class="text-sm text-muted mt-1">Select a training day to inspect available free trial slots.</p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="filterSchedule('weekday')" id="sched-btn-weekday" class="sched-filter px-4 py-2 rounded-lg text-xs font-bold bg-flame text-white">Mon / Wed / Fri</button>
+              <button onclick="filterSchedule('tuthu')" id="sched-btn-tuthu" class="sched-filter px-4 py-2 rounded-lg text-xs font-bold bg-obsidian text-muted border border-borderline hover:text-ink">Tue / Thu</button>
+              <button onclick="filterSchedule('weekend')" id="sched-btn-weekend" class="sched-filter px-4 py-2 rounded-lg text-xs font-bold bg-obsidian text-muted border border-borderline hover:text-ink">Sat / Sun</button>
+            </div>
+          </div>
+
+          <div id="schedule-list" class="divide-y divide-borderline mt-2">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 3: PRICING & MEMBERSHIPS
+         ====================================================================== -->
+    <section id="page-pricing" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <!-- Header -->
+        <div class="text-center max-w-3xl mx-auto mb-14">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-flame">100% Transparent Pricing</span>
+          <h1 class="font-display font-bold text-4xl sm:text-5xl text-ink mt-2">NO HIDDEN FEES. NO LOCK-IN CONTRACTS.</h1>
+          <p class="text-muted text-base sm:text-lg mt-4">
+            Start with your complimentary trial session first. If you love the coaching and community, choose a simple month-to-month plan you can pause or cancel anytime.
+          </p>
+        </div>
+
+        <!-- 3 Pricing Tiers -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+          
+          <!-- Tier 1: Starter Pulse -->
+          <div class="bg-surface border border-borderline rounded-2xl p-8 flex flex-col justify-between">
+            <div>
+              <div class="text-sm font-bold uppercase tracking-wider text-muted">Starter Pulse</div>
+              <div class="mt-4 flex items-baseline gap-1">
+                <span class="font-display font-bold text-4xl sm:text-5xl text-ink">$119</span>
+                <span class="text-muted text-sm">/ month</span>
+              </div>
+              <p class="text-muted text-sm mt-3">Ideal for supplementing your weekly routine with 2 coached sessions per week.</p>
+
+              <ul class="mt-8 space-y-3.5 text-sm text-ink border-t border-borderline pt-6">
+                <li class="flex items-start gap-3">
+                  <span class="text-flame font-bold">✓</span>
+                  <span><strong>8 Coached Classes</strong> per month (all formats)</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-flame font-bold">✓</span>
+                  <span>Complimentary Heart-Rate Telemetry Band Loaner</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-flame font-bold">✓</span>
+                  <span>Post-Workout Performance & Calorie Summary</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-flame font-bold">✓</span>
+                  <span>Month-to-Month Flexibility ($0 Initiation Fee)</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-borderline">
+              <button onclick="navigateTo('booking', 'Starter Pulse ($119/mo)')" class="btn-primary-cta w-full py-3.5 text-sm">
+                Book Free Trial Session
+              </button>
+            </div>
+          </div>
+
+          <!-- Tier 2: Unlimited Forge (Featured) -->
+          <div class="bg-surface border-2 border-flame rounded-2xl p-8 flex flex-col justify-between relative shadow-2xl shadow-flame/10">
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-brand-gradient text-white text-xs font-bold uppercase tracking-wider shadow-lg">
+              Most Popular • Best Results
+            </div>
+
+            <div>
+              <div class="text-sm font-bold uppercase tracking-wider text-flame">Unlimited Forge</div>
+              <div class="mt-4 flex items-baseline gap-1">
+                <span class="font-display font-bold text-4xl sm:text-5xl text-ink">$169</span>
+                <span class="text-muted text-sm">/ month</span>
+              </div>
+              <p class="text-muted text-sm mt-3">Our flagship membership for 3–5 sessions weekly and rapid body recomposition.</p>
+
+              <ul class="mt-8 space-y-3.5 text-sm text-ink border-t border-borderline pt-6">
+                <li class="flex items-start gap-3">
+                  <span class="text-flame font-bold">✓</span>
+                  <span><strong>Unlimited Coached Classes</strong> (Forge, Pulse & Hybrid)</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-flame font-bold">✓</span>
+                  <span>Personal PulseForge Chest/Arm Telemetry Sensor Included</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-flame font-bold">✓</span>
+                  <span>Monthly InBody 570 Body-Composition Scan</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-flame font-bold">✓</span>
+                  <span>14-Day Priority Class Booking Window</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-flame font-bold">✓</span>
+                  <span>2 Free Guest Passes Every Month</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-borderline">
+              <button onclick="navigateTo('booking', 'Unlimited Forge ($169/mo)')" class="btn-primary-cta w-full py-4 text-base">
+                Book Free Trial Session
+              </button>
+            </div>
+          </div>
+
+          <!-- Tier 3: Founders Performance -->
+          <div class="bg-surface border border-borderline rounded-2xl p-8 flex flex-col justify-between">
+            <div>
+              <div class="text-sm font-bold uppercase tracking-wider text-purple-400">Founders Performance</div>
+              <div class="mt-4 flex items-baseline gap-1">
+                <span class="font-display font-bold text-4xl sm:text-5xl text-ink">$219</span>
+                <span class="text-muted text-sm">/ month</span>
+              </div>
+              <p class="text-muted text-sm mt-3">High-accountability coaching combining unlimited group sessions with 1-on-1 strategy.</p>
+
+              <ul class="mt-8 space-y-3.5 text-sm text-ink border-t border-borderline pt-6">
+                <li class="flex items-start gap-3">
+                  <span class="text-flame font-bold">✓</span>
+                  <span>Everything in <strong>Unlimited Forge</strong></span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-flame font-bold">✓</span>
+                  <span><strong>2x Monthly 1-on-1</strong> Private Skill & Mobility Sessions</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-flame font-bold">✓</span>
+                  <span>Custom Protein & Macro Nutrition Blueprint</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="text-flame font-bold">✓</span>
+                  <span>Direct Coach Check-In Messaging</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-borderline">
+              <button onclick="navigateTo('booking', 'Founders Performance ($219/mo)')" class="btn-primary-cta w-full py-3.5 text-sm">
+                Book Free Trial Session
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Guarantee Box -->
+        <div class="mt-14 bg-surface border border-borderline rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div class="space-y-1 text-center md:text-left">
+            <h3 class="font-display font-bold text-xl text-ink">100% Zero-Pressure Trial Guarantee</h3>
+            <p class="text-sm text-muted">You never pay a cent until after you complete your Free Trial Session and decide PulseForge is the right fit for your goals.</p>
+          </div>
+          <button onclick="navigateTo('booking')" class="btn-primary-cta px-6 py-3.5 text-sm whitespace-nowrap">
+            Book Free Trial Session
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 4: ABOUT & SOCIAL PROOF
+         ====================================================================== -->
+    <section id="page-about" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        
+        <!-- Story Section -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-20">
+          <div class="lg:col-span-6 space-y-5">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-flame">Our Philosophy</span>
+            <h1 class="font-display font-bold text-4xl sm:text-5xl text-ink leading-tight">BUILT FOR EVERYDAY ATHLETES, NOT EGO LIFTERS.</h1>
+            <p class="text-muted text-base leading-relaxed">
+              Traditional big-box gyms leave you wandering without a plan, while chaotic bootcamps push random exhaustion over real strength progression. We founded PulseForge Fitness to bridge that gap.
+            </p>
+            <p class="text-muted text-base leading-relaxed">
+              Inside our studio, calibrated Eleiko barbells meet live EKG heart-rate telemetry. Every class is capped at 14 athletes so certified strength coaches can refine your technique, protect your joints, and celebrate every milestone with you.
+            </p>
+            <div class="pt-2">
+              <button onclick="navigateTo('booking')" class="btn-primary-cta px-7 py-4 text-base">
+                Book Free Trial Session
+              </button>
+            </div>
+          </div>
+
+          <!-- Facility Highlights Grid -->
+          <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="bg-surface border border-borderline rounded-2xl p-6">
+              <div class="text-flame font-display font-bold text-2xl mb-2">14-Person Cap</div>
+              <h3 class="font-display font-bold text-lg text-ink mb-1">Personal Coaching Ratio</h3>
+              <p class="text-xs text-muted leading-relaxed">Dedicated lifting rack and conditioning station reserved for you—zero waiting for equipment.</p>
+            </div>
+            <div class="bg-surface border border-borderline rounded-2xl p-6">
+              <div class="text-crimson font-display font-bold text-2xl mb-2">Live EKG Wall</div>
+              <h3 class="font-display font-bold text-lg text-ink mb-1">Data-Backed Intensity</h3>
+              <p class="text-xs text-muted leading-relaxed">Real-time zone screens ensure you push hard when it counts and recover when programmed.</p>
+            </div>
+            <div class="bg-surface border border-borderline rounded-2xl p-6">
+              <div class="text-purple-400 font-display font-bold text-2xl mb-2">Pro Turf & Ergs</div>
+              <h3 class="font-display font-bold text-lg text-ink mb-1">Competition-Grade Gear</h3>
+              <p class="text-xs text-muted leading-relaxed">Outfitted with Eleiko bars, Concept2 ergometers, Assault runners, and 30m shock-absorbing sled turf.</p>
+            </div>
+            <div class="bg-surface border border-borderline rounded-2xl p-6">
+              <div class="text-emerald-400 font-display font-bold text-2xl mb-2">Recovery Lounge</div>
+              <h3 class="font-display font-bold text-lg text-ink mb-1">Post-Session Amenities</h3>
+              <p class="text-xs text-muted leading-relaxed">Complimentary chilled eucalyptus towels, filtered hydration station, and private rain showers.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coaching Team -->
+        <div class="mb-20">
+          <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-flame">Certified Leadership</span>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-ink mt-2">MEET YOUR COACHING TEAM</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Coach 1 -->
+            <div class="bg-surface border border-borderline rounded-2xl p-6">
+              <div class="w-14 h-14 rounded-2xl bg-brand-gradient flex items-center justify-center font-display font-bold text-xl text-white mb-4">MV</div>
+              <h3 class="font-display font-bold text-xl text-ink">Marcus Vance, CSCS</h3>
+              <div class="text-xs font-semibold text-flame uppercase tracking-wider mt-0.5 mb-3">Head of Strength & Programming</div>
+              <p class="text-sm text-muted leading-relaxed">11 years coaching collegiate athletes and busy professionals. Specializes in pain-free barbell mechanics and progressive hypertrophy.</p>
+            </div>
+
+            <!-- Coach 2 -->
+            <div class="bg-surface border border-borderline rounded-2xl p-6">
+              <div class="w-14 h-14 rounded-2xl bg-brand-gradient flex items-center justify-center font-display font-bold text-xl text-white mb-4">ER</div>
+              <h3 class="font-display font-bold text-xl text-ink">Elena Rostova, NASM-CPT</h3>
+              <div class="text-xs font-semibold text-crimson uppercase tracking-wider mt-0.5 mb-3">Lead Metabolic Conditioning Coach</div>
+              <p class="text-sm text-muted leading-relaxed">Former track sprinter and endurance specialist who designs our Pulse Ignite heart-rate blocks for maximum cardiovascular adaptation.</p>
+            </div>
+
+            <!-- Coach 3 -->
+            <div class="bg-surface border border-borderline rounded-2xl p-6">
+              <div class="w-14 h-14 rounded-2xl bg-brand-gradient flex items-center justify-center font-display font-bold text-xl text-white mb-4">DK</div>
+              <h3 class="font-display font-bold text-xl text-ink">Devon Brooks, DPT</h3>
+              <div class="text-xs font-semibold text-purple-400 uppercase tracking-wider mt-0.5 mb-3">Movement & Injury-Prevention Advisor</div>
+              <p class="text-sm text-muted leading-relaxed">Doctor of Physical Therapy ensuring every trial member receives smart movement modifications around shoulders, knees, or lower backs.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verified Member Proof -->
+        <div class="bg-surface border border-borderline rounded-2xl p-8 sm:p-10">
+          <div class="text-center max-w-2xl mx-auto mb-10">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-flame">Verified Member Results</span>
+            <h2 class="font-display font-bold text-3xl text-ink mt-2">REAL PEOPLE. MEASURABLE PROGRESS.</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-obsidian border border-borderline rounded-xl p-6 flex flex-col justify-between">
+              <p class="text-sm text-ink leading-relaxed italic">"Down 16 lbs of body fat in 14 weeks and just deadlifted 225 lbs for the first time at age 38. The coaches actually watch your form instead of yelling into a mic."</p>
+              <div class="mt-5 pt-4 border-t border-borderline flex items-center justify-between">
+                <div>
+                  <div class="font-display font-bold text-sm text-ink">Sarah M.</div>
+                  <div class="text-xs text-muted">Member • 5 Months</div>
+                </div>
+                <span class="text-xs font-bold text-flame">★★★★★</span>
+              </div>
+            </div>
+
+            <div class="bg-obsidian border border-borderline rounded-xl p-6 flex flex-col justify-between">
+              <p class="text-sm text-ink leading-relaxed italic">"Seeing my heart rate live on the monitor keeps me honest on days I'm tired from work. In and out in 50 minutes, and no sneaky cancellation fine print."</p>
+              <div class="mt-5 pt-4 border-t border-borderline flex items-center justify-between">
+                <div>
+                  <div class="font-display font-bold text-sm text-ink">David K.</div>
+                  <div class="text-xs text-muted">Member • 8 Months</div>
+                </div>
+                <span class="text-xs font-bold text-flame">★★★★★</span>
+              </div>
+            </div>
+
+            <div class="bg-obsidian border border-borderline rounded-xl p-6 flex flex-col justify-between">
+              <p class="text-sm text-ink leading-relaxed italic">"I was intimidated to try barbell lifting after a knee injury, but Coach Devon modified my squats on Day 1. Best fitness community I've ever joined."</p>
+              <div class="mt-5 pt-4 border-t border-borderline flex items-center justify-between">
+                <div>
+                  <div class="font-display font-bold text-sm text-ink">Priya T.</div>
+                  <div class="text-xs text-muted">Member • 4 Months</div>
+                </div>
+                <span class="text-xs font-bold text-flame">★★★★★</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 5: BOOK TRIAL & STUDIO CONTACT
+         ====================================================================== -->
+    <section id="page-booking" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          
+          <!-- Left Column: Value Proposition & Studio Info -->
+          <div class="lg:col-span-5 space-y-6">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-flame">Claim Your Complimentary Session</span>
+            <h1 class="font-display font-bold text-4xl sm:text-5xl text-ink leading-tight">EXPERIENCE PULSEFORGE FREE.</h1>
+            <p class="text-muted text-base leading-relaxed">
+              Reserve your spot in an upcoming 50-minute coached session. No credit card required to book your trial—just bring athletic shoes and water.
+            </p>
+
+            <!-- What's Included Checklist -->
+            <div class="bg-surface border border-borderline rounded-2xl p-6 space-y-3.5">
+              <div class="font-display font-bold text-base text-ink">Included in Your Free Trial:</div>
+              <div class="flex items-center gap-3 text-sm text-muted">
+                <span class="w-5 h-5 rounded-full bg-flame/20 text-flame flex items-center justify-center text-xs font-bold">✓</span>
+                <span>10-minute 1-on-1 coach onboarding & goal assessment</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm text-muted">
+                <span class="w-5 h-5 rounded-full bg-flame/20 text-flame flex items-center justify-center text-xs font-bold">✓</span>
+                <span>Complimentary heart-rate telemetry monitor loaner</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm text-muted">
+                <span class="w-5 h-5 rounded-full bg-flame/20 text-flame flex items-center justify-center text-xs font-bold">✓</span>
+                <span>Full 50-minute small-group strength or HIIT workout</span>
+              </div>
+              <div class="flex items-center gap-3 text-sm text-muted">
+                <span class="w-5 h-5 rounded-full bg-flame/20 text-flame flex items-center justify-center text-xs font-bold">✓</span>
+                <span>Post-class metabolic & heart-rate zone breakdown</span>
+              </div>
+            </div>
+
+            <!-- Studio Location Card -->
+            <div class="bg-surface border border-borderline rounded-2xl p-6 space-y-3 text-sm">
+              <div class="font-display font-bold text-base text-ink">Studio Location & Hours</div>
+              <p class="text-muted">740 Foundry District Blvd, Suite 110 • Free Dedicated Parking</p>
+              <p class="text-muted">Mon–Fri: 5:30 AM – 8:00 PM • Sat–Sun: 7:30 AM – 1:00 PM</p>
+              <p class="text-flame font-semibold">(555) 234-8910 • hello@pulseforgefitness.com</p>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Trial Booking Card -->
+          <div class="lg:col-span-7">
+            <div class="bg-surface border border-borderline rounded-2xl p-6 sm:p-10 shadow-2xl">
+              
+              <!-- Booking Form -->
+              <form id="trial-booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-5">
+                <div class="border-b border-borderline pb-4">
+                  <h2 class="font-display font-bold text-2xl text-ink">Reserve Your Free Trial Spot</h2>
+                  <p class="text-xs text-muted mt-1">Takes less than 45 seconds. Instant confirmation.</p>
+                </div>
+
+                <!-- Selected Interest Banner (if clicked from a specific program/tier) -->
+                <div id="preselected-badge" class="hidden px-4 py-2.5 rounded-xl bg-flame/10 border border-flame/30 text-xs font-semibold text-flame flex items-center justify-between">
+                  <span id="preselected-text">Selected Track: Forge Strength</span>
+                  <button type="button" onclick="clearPreselection()" class="underline hover:text-white">Change</button>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="lead-name" class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Full Name *</label>
+                    <input id="lead-name" type="text" required placeholder="Alex Rivera" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-borderline text-ink text-sm focus:outline-none focus:border-flame transition-colors" />
+                  </div>
+                  <div>
+                    <label for="lead-phone" class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Mobile Number (for SMS reminder) *</label>
+                    <input id="lead-phone" type="tel" required placeholder="(555) 019-2834" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-borderline text-ink text-sm focus:outline-none focus:border-flame transition-colors" />
+                  </div>
+                </div>
+
+                <div>
+                  <label for="lead-email" class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Email Address *</label>
+                  <input id="lead-email" type="email" required placeholder="alex@example.com" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-borderline text-ink text-sm focus:outline-none focus:border-flame transition-colors" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="lead-focus" class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Preferred Class Format</label>
+                    <select id="lead-focus" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-borderline text-ink text-sm focus:outline-none focus:border-flame transition-colors">
+                      <option value="Forge Strength">Forge Strength (Mon/Wed/Fri)</option>
+                      <option value="Pulse Ignite">Pulse Ignite HIIT (Tue/Thu)</option>
+                      <option value="Hybrid Engine">Hybrid Engine (Sat/Sun)</option>
+                      <option value="Not Sure — Coach Recommendation">Not Sure — Coach Recommendation</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="lead-time" class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Preferred Time Window</label>
+                    <select id="lead-time" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-borderline text-ink text-sm focus:outline-none focus:border-flame transition-colors">
+                      <option value="Morning (6:00 AM – 8:30 AM)">Morning (6:00 AM – 8:30 AM)</option>
+                      <option value="Midday Express (12:00 PM)">Midday Express (12:00 PM)</option>
+                      <option value="Evening (5:30 PM – 6:45 PM)">Evening (5:30 PM – 6:45 PM)</option>
+                      <option value="Weekend Morning (8:30 AM – 10:00 AM)">Weekend Morning (8:30 AM – 10:00 AM)</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="lead-goal" class="block text-xs font-bold uppercase tracking-wider text-muted mb-2">Primary Fitness Goal</label>
+                  <select id="lead-goal" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-borderline text-ink text-sm focus:outline-none focus:border-flame transition-colors">
+                    <option value="Build Lean Strength & Muscle">Build Lean Strength & Muscle</option>
+                    <option value="Fat Loss & Metabolic Conditioning">Fat Loss & Metabolic Conditioning</option>
+                    <option value="Boost Energy & Athletic Stamina">Boost Energy & Athletic Stamina</option>
+                    <option value="Return to Fitness Safely">Return to Fitness Safely</option>
+                  </select>
+                </div>
+
+                <div class="pt-2">
+                  <button type="submit" class="btn-primary-cta w-full py-4 text-base sm:text-lg">
+                    <span>Book Free Trial Session</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+                  </button>
+                </div>
+
+                <p class="text-[11px] text-muted text-center leading-relaxed">
+                  By booking, you agree to arrive 10 minutes early for heart-rate calibration and complete our standard digital health & liability waiver at check-in.
+                </p>
+              </form>
+
+              <!-- Instant Confirmation State (Hidden until form submit) -->
+              <div id="booking-confirmation" class="hidden text-center py-8 space-y-5">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto text-3xl font-bold">
+                  ✓
+                </div>
+                <div class="space-y-2">
+                  <span class="text-xs font-bold uppercase tracking-widest text-flame">Spot Reserved</span>
+                  <h3 class="font-display font-bold text-3xl text-ink">YOU'RE LOCKED IN, <span id="confirm-name" class="text-flame">ATHLETE</span>!</h3>
+                  <p class="text-sm text-muted max-w-md mx-auto leading-relaxed">
+                    We've reserved your complimentary heart-rate sensor and station for <strong id="confirm-focus" class="text-ink">Forge Strength</strong> (<span id="confirm-time" class="text-ink">Evening</span>). Check your email and SMS for your studio check-in pass.
+                  </p>
+                </div>
+                <div class="pt-4">
+                  <button onclick="resetBookingForm()" class="px-6 py-3 rounded-xl bg-obsidian border border-borderline text-xs font-bold text-muted hover:text-ink transition-colors">
+                    Book Another Session or Update Details
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       PERSISTENT FOOTER (Identical across all 5 pages + Required Legal/Health Note)
+       ======================================================================== -->
+  <footer class="bg-surface border-t border-borderline mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-10 border-b border-borderline">
+        
+        <!-- Brand Column -->
+        <div class="lg:col-span-5 space-y-4">
+          <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3">
+            <div class="w-10 h-10 flex-shrink-0">
+              <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                <defs>
+                  <linearGradient id="pf-logo-grad-foot" x1="15" y1="15" x2="105" y2="105" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FF6B00"/>
+                    <stop offset="55%" stop-color="#E11D48"/>
+                    <stop offset="100%" stop-color="#581C87"/>
+                  </linearGradient>
+                </defs>
+                <path d="M53.5 11.5C57.5 9.2 62.5 9.2 66.5 11.5L100.5 31.1C104.5 33.4 107 37.7 107 42.3V77.7C107 82.3 104.5 86.6 100.5 88.9L66.5 108.5C62.5 110.8 57.5 110.8 53.5 108.5L19.5 88.9C15.5 86.6 13 82.3 13 77.7V42.3C13 37.7 15.5 33.4 19.5 31.1L53.5 11.5Z" stroke="url(#pf-logo-grad-foot)" stroke-width="8.5" stroke-linejoin="round"/>
+                <rect x="23" y="54" width="4.5" height="12" rx="2.25" fill="url(#pf-logo-grad-foot)"/>
+                <rect x="29.5" y="48" width="5.5" height="24" rx="2.75" fill="url(#pf-logo-grad-foot)"/>
+                <rect x="37" y="42" width="7.5" height="36" rx="3.75" fill="url(#pf-logo-grad-foot)"/>
+                <rect x="75.5" y="42" width="7.5" height="36" rx="3.75" fill="url(#pf-logo-grad-foot)"/>
+                <rect x="85" y="48" width="5.5" height="24" rx="2.75" fill="url(#pf-logo-grad-foot)"/>
+                <rect x="92.5" y="54" width="4.5" height="12" rx="2.25" fill="url(#pf-logo-grad-foot)"/>
+                <path d="M44.5 60H51.5L58.5 38L65 78L70 60H75.5" stroke="url(#pf-logo-grad-foot)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div>
+              <span class="font-display font-bold text-lg tracking-tight text-ink block leading-none">PULSEFORGE</span>
+              <span class="text-[10px] font-semibold tracking-[0.2em] text-muted uppercase block mt-1">Fitness Studio</span>
+            </div>
+          </a>
+          <p class="text-sm text-muted max-w-sm leading-relaxed">
+            Small-group barbell strength and real-time heart-rate metabolic conditioning. Coached for measurable progress in 50 minutes.
+          </p>
+          <div class="pt-1">
+            <button onclick="navigateTo('booking')" class="btn-primary-cta px-5 py-2.5 text-xs">
+              Book Free Trial Session
+            </button>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <div class="lg:col-span-3 space-y-3">
+          <div class="font-display font-bold text-sm uppercase tracking-wider text-ink">Explore</div>
+          <ul class="space-y-2 text-sm text-muted">
+            <li><button onclick="navigateTo('home')" class="hover:text-flame transition-colors">Home</button></li>
+            <li><button onclick="navigateTo('programs')" class="hover:text-flame transition-colors">Programs & Schedule</button></li>
+            <li><button onclick="navigateTo('pricing')" class="hover:text-flame transition-colors">Transparent Pricing</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-flame transition-colors">About & Coaches</button></li>
+            <li><button onclick="navigateTo('booking')" class="hover:text-flame transition-colors">Book Free Trial Session</button></li>
+          </ul>
+        </div>
+
+        <!-- Studio Contact -->
+        <div class="lg:col-span-4 space-y-3">
+          <div class="font-display font-bold text-sm uppercase tracking-wider text-ink">Studio & Hours</div>
+          <p class="text-sm text-muted">740 Foundry District Blvd, Suite 110</p>
+          <p class="text-sm text-muted">Mon–Fri: 5:30 AM – 8:00 PM • Sat–Sun: 7:30 AM – 1:00 PM</p>
+          <p class="text-sm text-ink font-semibold">(555) 234-8910 • hello@pulseforgefitness.com</p>
+        </div>
+      </div>
+
+      <!-- Mandatory Trust & Medical/Liability Disclaimer -->
+      <div class="pt-8 space-y-4">
+        <div class="p-4 rounded-xl bg-obsidian border border-borderline text-xs text-muted leading-relaxed">
+          <strong class="text-ink">Health, Medical & Membership Disclaimer:</strong> High-intensity strength training and metabolic conditioning involve vigorous physical exertion. Consult a licensed physician before beginning any new exercise program, especially if you have pre-existing cardiovascular, joint, or medical conditions. All complimentary trial participants must complete a standard digital PAR-Q health screening and liability waiver prior to class participation. Month-to-month memberships require 7 days' notice prior to your billing date to pause or cancel.
+        </div>
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
+          <span>© 2026 PulseForge Fitness LLC. All rights reserved.</span>
+          <span>Engineered for Strength & Metabolic Performance.</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       INTERACTIVE LOGIC (5-Page Router, Live Telemetry, Schedule & Booking)
+       ======================================================================== -->
+  <script>
+    // 1. Seamless 5-Page Navigation Router
+    function navigateTo(pageId, preselectLabel = null) {
+      // Hide all pages
+      document.querySelectorAll('.page-view').forEach(section => {
+        section.classList.remove('active');
+      });
+
+      // Show target page
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      // Update Desktop Nav Active State
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        if (btn.dataset.nav === pageId) {
+          btn.classList.add('bg-elevated', 'text-ink');
+          btn.classList.remove('text-muted');
+        } else {
+          btn.classList.remove('bg-elevated', 'text-ink');
+          btn.classList.add('text-muted');
+        }
+      });
+
+      // Update Mobile Nav Active State
+      document.querySelectorAll('[data-nav-mobile]').forEach(btn => {
+        if (btn.dataset.navMobile === pageId) {
+          btn.classList.add('bg-elevated', 'text-ink');
+          btn.classList.remove('text-muted');
+        } else {
+          btn.classList.remove('bg-elevated', 'text-ink');
+          btn.classList.add('text-muted');
+        }
+      });
+
+      // Handle Preselection when navigating to Booking from a specific Program or Pricing Tier
+      if (pageId === 'booking' && preselectLabel) {
+        const badge = document.getElementById('preselected-badge');
+        const text = document.getElementById('preselected-text');
+        const focusSelect = document.getElementById('lead-focus');
+
+        badge.classList.remove('hidden');
+        text.textContent = `Selected Interest: ${preselectLabel}`;
+
+        if (preselectLabel.includes('Forge Strength')) focusSelect.value = 'Forge Strength';
+        else if (preselectLabel.includes('Pulse Ignite')) focusSelect.value = 'Pulse Ignite';
+        else if (preselectLabel.includes('Hybrid Engine')) focusSelect.value = 'Hybrid Engine';
+      }
+
+      // Smooth scroll to top of page
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function clearPreselection() {
+      document.getElementById('preselected-badge').classList.add('hidden');
+    }
+
+    // 2. Mobile Menu Drawer Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+
+      const isHidden = menu.classList.contains('hidden');
+      if (isHidden) {
+        menu.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+      } else {
+        menu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+      }
+    }
+
+    // 3. Interactive Hero Telemetry Zone Switcher
+    const zoneData = {
+      strength: { bpm: '142', pct: '74%', kcal: '+430 kcal' },
+      ignite: { bpm: '164', pct: '86%', kcal: '+540 kcal' },
+      peak: { bpm: '179', pct: '93%', kcal: '+620 kcal' }
+    };
+
+    function setTelemetryZone(zone) {
+      const data = zoneData[zone];
+      const bpmEl = document.getElementById('live-bpm');
+      bpmEl.innerHTML = `${data.bpm} <span class="text-sm font-normal text-flame">BPM (${data.pct})</span>`;
+
+      document.querySelectorAll('.zone-pill').forEach(pill => {
+        pill.classList.remove('bg-flame', 'text-white', 'border-flame');
+        pill.classList.add('bg-surface', 'text-muted', 'border-borderline');
+      });
+
+      const activePill = document.getElementById(`zone-btn-${zone}`);
+      activePill.classList.remove('bg-surface', 'text-muted', 'border-borderline');
+      activePill.classList.add('bg-flame', 'text-white', 'border-flame');
+    }
+
+    // 4. Interactive FAQ Accordion
+    function toggleFaq(index) {
+      const body = document.getElementById(`faq-body-${index}`);
+      const icon = document.getElementById(`faq-icon-${index}`);
+      const isHidden = body.classList.contains('hidden');
+
+      if (isHidden) {
+        body.classList.remove('hidden');
+        icon.textContent = '−';
+      } else {
+        body.classList.add('hidden');
+        icon.textContent = '+';
+      }
+    }
+
+    // 5. Programs Interactive Class Timetable
+    const scheduleData = {
+      weekday: [
+        { time: '6:00 AM', name: 'FORGE STRENGTH', coach: 'Coach Marcus Vance', spots: '3 Trial Spots Left' },
+        { time: '7:15 AM', name: 'FORGE STRENGTH', coach: 'Coach Marcus Vance', spots: '4 Trial Spots Left' },
+        { time: '12:00 PM', name: 'FORGE STRENGTH (Express)', coach: 'Coach Devon Brooks', spots: '5 Trial Spots Left' },
+        { time: '5:30 PM', name: 'FORGE STRENGTH', coach: 'Coach Elena Rostova', spots: '2 Trial Spots Left' },
+        { time: '6:45 PM', name: 'FORGE STRENGTH', coach: 'Coach Elena Rostova', spots: '4 Trial Spots Left' },
+      ],
+      tuthu: [
+        { time: '6:00 AM', name: 'PULSE IGNITE', coach: 'Coach Elena Rostova', spots: '4 Trial Spots Left' },
+        { time: '7:15 AM', name: 'PULSE IGNITE', coach: 'Coach Elena Rostova', spots: '3 Trial Spots Left' },
+        { time: '12:00 PM', name: 'PULSE IGNITE', coach: 'Coach Marcus Vance', spots: '6 Trial Spots Left' },
+        { time: '5:30 PM', name: 'PULSE IGNITE', coach: 'Coach Marcus Vance', spots: '2 Trial Spots Left' },
+        { time: '6:45 PM', name: 'PULSE IGNITE', coach: 'Coach Devon Brooks', spots: '5 Trial Spots Left' },
+      ],
+      weekend: [
+        { time: '8:30 AM', name: 'HYBRID ENGINE', coach: 'Coach Marcus & Elena', spots: '3 Trial Spots Left' },
+        { time: '10:00 AM', name: 'HYBRID ENGINE', coach: 'Coach Marcus & Elena', spots: '2 Trial Spots Left' },
+        { time: '11:30 AM', name: 'HYBRID ENGINE (Foundations)', coach: 'Coach Devon Brooks', spots: '5 Trial Spots Left' },
+      ]
+    };
+
+    function filterSchedule(dayKey) {
+      document.querySelectorAll('.sched-filter').forEach(btn => {
+        btn.classList.remove('bg-flame', 'text-white');
+        btn.classList.add('bg-obsidian', 'text-muted', 'border', 'border-borderline');
+      });
+      const activeBtn = document.getElementById(`sched-btn-${dayKey}`);
+      activeBtn.classList.remove('bg-obsidian', 'text-muted', 'border', 'border-borderline');
+      activeBtn.classList.add('bg-flame', 'text-white');
+
+      const container = document.getElementById('schedule-list');
+      const items = scheduleData[dayKey];
+
+      container.innerHTML = items.map(slot => `
+        <div class="py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-6">
+            <span class="font-display font-bold text-lg text-flame w-24">${slot.time}</span>
+            <div>
+              <div class="font-display font-bold text-base text-ink">${slot.name}</div>
+              <div class="text-xs text-muted">${slot.coach} • <span class="text-emerald-400 font-semibold">${slot.spots}</span></div>
+            </div>
+          </div>
+          <button onclick="navigateTo('booking', '${slot.name} (${slot.time})')" class="btn-primary-cta px-5 py-2.5 text-xs sm:text-sm self-start sm:self-auto">
+            Book Free Trial Session
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // 6. Booking Form Submission Handler
+    function handleBookingSubmit(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById('lead-name').value.trim();
+      const focusInput = document.getElementById('lead-focus').value;
+      const timeInput = document.getElementById('lead-time').value;
+
+      document.getElementById('confirm-name').textContent = nameInput.split(' ')[0].toUpperCase();
+      document.getElementById('confirm-focus').textContent = focusInput;
+      document.getElementById('confirm-time').textContent = timeInput;
+
+      document.getElementById('trial-booking-form').classList.add('hidden');
+      document.getElementById('booking-confirmation').classList.remove('hidden');
+    }
+
+    function resetBookingForm() {
+      document.getElementById('trial-booking-form').reset();
+      document.getElementById('booking-confirmation').classList.add('hidden');
+      document.getElementById('trial-booking-form').classList.remove('hidden');
+    }
+
+    // Initialize default timetable on load
+    window.addEventListener('DOMContentLoaded', () => {
+      filterSchedule('weekday');
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "PulseForge Fitness Studio",
+  "description": "Boutique strength and metabolic conditioning studio designed to turn someday into a weekly training habit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
